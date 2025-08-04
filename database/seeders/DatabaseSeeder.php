@@ -20,6 +20,14 @@ class DatabaseSeeder extends Seeder
 //            'email' => 'test@example.com',
 //        ]);
         $this->call(SuperAdminSeeder::class);
+        $this->call([
+            UserTableSeeder::class,
+            TeamTableSeeder::class,
+            ProjectTableSeeder::class,
+            TaskTableSeeder::class,
+            TaskNoteTableSeeder::class,
+            HelpRequestTableSeeder::class,
+        ]);
 
 
     }

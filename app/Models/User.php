@@ -85,4 +85,16 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->hasMany(CourseFile::class);
     }
+
+    public function assignedTasks()
+    {
+        return $this->belongsToMany(Task::class)->withPivot('role', 'added_by')->withTimestamps();
+    }
+
+    public function mainAssignedTasks()
+    {
+        return $this->hasMany(Task::class, 'main_assignee_id');
+    }
+
+
 }
